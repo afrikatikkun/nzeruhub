@@ -774,7 +774,7 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
     method: 'POST',
     body: new FormData(this)
   })
-  .then(response => alert("Message sent successfully!"))
+  .then(response => console.log("Message sent successfully!"))
   .catch(error => alert("Error sending message. Please try again."));
 });
 </script>
