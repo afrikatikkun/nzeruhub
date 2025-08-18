@@ -109,7 +109,7 @@
           <div class="mbr-section-btn-main" role="tablist">
             <a class="btn btn-info display-4" href="https://nzeru-hub25.azurefd.net/#/">Sign In</a>
             <button id="helpBtn" class="btn btn-outline-light ms-2 d-flex align-items-center justify-content-center" aria-label="Watch help video" style="width: 48px; height: 58px; border-radius: 10px;">
-  <span class="mbr-iconfont mobi-mbri-question mbr-iconfont-btn" style="font-size: 22px;"></span>
+  <span class=" mbr-iconfont-btn" style="font-size: 22px;">Help</span>
 </button>
 
           </div>
@@ -660,7 +660,7 @@ development goals.</h2>
         <div class="row">
             <div class="col-12 col-lg-6 card">
                 <div class="mbr-form form-wrapper" data-form-type="formoid">
-                    <form action="https://mobirise.eu/" method="POST" class="mbr-form form-with-styler" data-form-title="Form Name"><input type="hidden" name="email" data-form-email="true" value="4qxPE2SphDBftzjr+gfVx5eWJpS4ZHz+DpPTOdCBIU9dzZad36WwU4ixC2qnzNY6/pRXkfu2MCWnlfiCAl4nt4hmhIZHwtWammbX873JpF6mzd2ieMK9kTdyb/2duNeh.pvSDkCobKAbTD+QKnnmkBlkit6XgJMSFIvQP6BG7DKqtUKuf/4086HyoIzz4rMotIEiCTb6wksDoYW+5T9dk+poAGYVu2mbJfNcG5djPS7uyep37b1MBcJp7/Ld10U+k">
+                    <form id="contactForm" class="mbr-form form-with-styler" data-form-title="Form Name"><input type="hidden" data-form-email="true" value="4qxPE2SphDBftzjr+gfVx5eWJpS4ZHz+DpPTOdCBIU9dzZad36WwU4ixC2qnzNY6/pRXkfu2MCWnlfiCAl4nt4hmhIZHwtWammbX873JpF6mzd2ieMK9kTdyb/2duNeh.pvSDkCobKAbTD+QKnnmkBlkit6XgJMSFIvQP6BG7DKqtUKuf/4086HyoIzz4rMotIEiCTb6wksDoYW+5T9dk+poAGYVu2mbJfNcG5djPS7uyep37b1MBcJp7/Ld10U+k">
                         <div class="row">
                             <div hidden="hidden" data-form-alert="" class="alert alert-success col-12">Thanks for filling
                                 out the form!</div>
@@ -680,10 +680,13 @@ development goals.</h2>
                                 </p>
                             </div>
                             <div class="col-lg-12 col-md-12 col-sm-12 form-group mb-3 mb-3 mb-3" data-for="text">
-                                <input type="text" name="text" placeholder="Your full name" data-form-field="text" class="form-control display-7" value="" id="text-form01-9">
+                                <input type="text" name="name" placeholder="Your full name" data-form-field="text" class="form-control display-7" value="" id="text-form01-9" required>
                             </div>
                             <div class="col-lg-12 col-md-12 col-sm-12 form-group mb-3 mb-3 mb-3 mb-3" data-for="email">
-                                <input type="email" name="email" placeholder="Enter your email" data-form-field="email" class="form-control display-7" value="" id="email-form01-9">
+                                <input type="email" name="email" placeholder="Enter your email" data-form-field="email" class="form-control display-7" value="" id="email-form01-9" required>
+                            </div>
+                            <div class="col-lg-12 col-md-12 col-sm-12 form-group mb-3 mb-3 mb-3 mb-3" data-for="email">
+                                <textarea name="message" placeholder="Enter your message" data-form-field="text" class="form-control display-7" value="" id="text-form01-10" required></textarea>
                             </div>
                             <div class="col mbr-section-btn"><button type="submit" class="btn btn-primary display-4"><span class="mobi-mbri mobi-mbri-sun2 mbr-iconfont mbr-iconfont-btn"></span> Send now </button></div>
                         </div>
@@ -761,6 +764,19 @@ development goals.</h2>
       helpVideo.pause();
     }
   };
+</script>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  fetch('https://script.google.com/macros/s/AKfycbxfv3d0nYlkCM6xS9F5EemuHelwOY8v4EGBbjJOVXXfpdBq1Gj0IhSx-diefqPQ8h7Yew/exec', {
+    method: 'POST',
+    body: new FormData(this)
+  })
+  .then(response => alert("Message sent successfully!"))
+  .catch(error => alert("Error sending message. Please try again."));
+});
 </script>
 
 
